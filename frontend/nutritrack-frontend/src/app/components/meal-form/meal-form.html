@@ -1,0 +1,89 @@
+<div class="form-container">
+
+  <h2 class="mb-3">✍️ Ajouter un Repas</h2>
+
+  @if (success) {
+  <div class="alert alert-success mb-3 fade-in">
+    ✅ Repas ajouté avec succès !
+  </div>
+  }
+
+  @if (error) {
+  <div class="alert alert-danger mb-3 fade-in">
+    ⚠️ {{ error }}
+  </div>
+  }
+
+  <form (ngSubmit)="onSubmit()" class="card">
+
+    <div class="form-section">
+      <h3>Informations Générales</h3>
+
+      <div class="form-group">
+        <label for="name">Nom du plat *</label>
+        <input type="text" id="name" [(ngModel)]="formData.name" name="name" placeholder="Ex: Salade César" required>
+      </div>
+
+      <div class="form-group mt-2">
+        <label for="mealType">Moment de la journée *</label>
+        <select id="mealType" [(ngModel)]="formData.mealType" name="mealType" required>
+          @for (type of mealTypes; track type) {
+          <option [value]="type">{{ mealTypeLabels[type] }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group mt-2">
+        <label for="description">Notes (optionnel)</label>
+        <textarea id="description" [(ngModel)]="formData.description" name="description"
+          placeholder="Ingrédients, lieu, etc." rows="2"></textarea>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-section">
+      <div class="flex-between mb-2">
+        <h3>Nutrition</h3>
+        <span class="text-sm text-muted">Pour 100g ou par portion</span>
+      </div>
+
+      <div class="grid-cols-3">
+        <div class="form-group">
+          <label for="proteins">Protéines (g)</label>
+          <input type="number" id="proteins" [(ngModel)]="formData.proteins" name="proteins" min="0" step="0.1"
+            (input)="calculateCaloriesFromMacros()">
+        </div>
+        <div class="form-group">
+          <label for="carbohydrates">Glucides (g)</label>
+          <input type="number" id="carbohydrates" [(ngModel)]="formData.carbohydrates" name="carbohydrates" min="0"
+            step="0.1" (input)="calculateCaloriesFromMacros()">
+        </div>
+        <div class="form-group">
+          <label for="fats">Lipides (g)</label>
+          <input type="number" id="fats" [(ngModel)]="formData.fats" name="fats" min="0" step="0.1"
+            (input)="calculateCaloriesFromMacros()">
+        </div>
+      </div>
+
+      <div class="form-group mt-3 highlighted-input">
+        <label for="calories">Calories Totales (kcal) *</label>
+        <input type="number" id="calories" [(ngModel)]="formData.calories" name="calories" min="0" required>
+        <p class="text-sm text-muted mt-1">
+          💡 Calculé automatiquement si vous saisissez les macros
+        </p>
+      </div>
+
+    </div>
+
+    <div class="form-actions mt-3 flex-between">
+      <button type="button" class="btn btn-secondary" (click)="resetForm()" [disabled]="loading">
+        Effacer
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ loading ? 'Enregistrement...' : 'Enregistrer le repas' }}
+      </button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,109 @@
+<div class="photo-upload-container">
+
+  <div class="header-center mb-3">
+    <h1>📸 Analyse IA</h1>
+    <p class="text-muted">Prenez votre repas en photo, l'IA s'occupe du reste</p>
+  </div>
+
+  <!-- Step 1: Select -->
+  @if (step === 'select') {
+  <div class="upload-wrapper fade-in">
+
+    <div class="form-group mb-2">
+      <label for="mealType">Type de repas</label>
+      <select id="mealType" [(ngModel)]="selectedMealType" class="form-select">
+        @for (type of mealTypes; track type) {
+        <option [value]="type">{{ mealTypeLabels[type] }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="drop-zone" [class.has-preview]="!!previewUrl" (click)="triggerFileInput()">
+      @if (!previewUrl) {
+      <div class="drop-content">
+        <div class="icon-circle">📷</div>
+        <h3>Ajouter une photo</h3>
+        <p class="text-muted text-sm">JPG, PNG ou BMP (max 10MB)</p>
+      </div>
+      } @else {
+      <div class="preview-content">
+        <img [src]="previewUrl" class="preview-img">
+        <button class="btn btn-danger btn-floating" (click)="reset(); $event.stopPropagation()">
+          🗑️
+        </button>
+      </div>
+      }
+    </div>
+
+    <input type="file" id="fileInput" #fileInput (change)="onFileSelected($event)" accept="image/*" hidden>
+
+    @if (error) {
+    <div class="alert alert-danger mt-2">{{ error }}</div>
+    }
+
+    <div class="actions mt-2 text-center">
+      <button class="btn btn-primary btn-lg btn-block" (click)="onUpload()" [disabled]="!selectedFile || loading">
+        ✨ Lancer l'analyse
+      </button>
+    </div>
+
+  </div>
+  }
+
+  <!-- Step 2: Processing -->
+  @if (step === 'processing') {
+  <div class="processing-state fade-in">
+    <div class="scanner-animation">
+      <div class="scan-line"></div>
+    </div>
+    <h3>Analyse en cours...</h3>
+    <div class="steps-list">
+      <div class="step-item active">📸 Extraction de l'image (OCR)</div>
+      <div class="step-item active">🧠 Analyse nutritionnelle (IA)</div>
+      <div class="step-item">💾 Enregistrement</div>
+    </div>
+  </div>
+  }
+
+  <!-- Step 3: Success -->
+  @if (step === 'success' && result) {
+  <div class="success-state fade-in">
+
+    <div class="party-popper">🎉</div>
+    <h2 class="text-center mb-2">Repas Analysé !</h2>
+
+    <div class="result-card card">
+      <div class="flex-between mb-2">
+        <h3 class="m-0">{{ result.name }}</h3>
+        <span class="badge badge-primary">{{ mealTypeLabels[result.mealType] }}</span>
+      </div>
+
+      <p *ngIf="result.description" class="description text-muted mb-2">
+        {{ result.description }}
+      </p>
+
+      <div class="macro-stats-row">
+        <div class="stat-pill">🔥 {{ result.calories }} kcal</div>
+        <div class="stat-pill">🥩 {{ result.proteins }}g</div>
+        <div class="stat-pill">🍞 {{ result.carbohydrates }}g</div>
+        <div class="stat-pill">🥑 {{ result.fats }}g</div>
+      </div>
+
+      @if (result.aiAnalysis) {
+      <div class="ai-insight mt-2">
+        <strong>🤖 Le mot de l'IA :</strong>
+        <p>{{ result.aiAnalysis }}</p>
+      </div>
+      }
+    </div>
+
+    <div class="text-center mt-3">
+      <button class="btn btn-secondary" (click)="reset()">
+        📸 Analyser un autre repas
+      </button>
+    </div>
+
+  </div>
+  }
+
+</div>

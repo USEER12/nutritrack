@@ -1,0 +1,250 @@
+.dashboard-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+}
+
+/* Stats Overview Layout */
+.stats-overview {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  /* Calories takes more space */
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .stats-overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Base Card Styling is global, but we add specifics here */
+.stat-card {
+  background: var(--surface-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Icon Wrappers */
+.icon-wrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.icon-wrapper.protein {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+/* Blue */
+.icon-wrapper.carbs {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+/* Amber */
+.icon-wrapper.fats {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+/* Emerald */
+
+/* Calories Card Specifics */
+.calories-card {
+  background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  color: white;
+}
+
+.calories-card h3 {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+}
+
+.calories-card .value-group {
+  margin: 1.5rem 0 1rem;
+}
+
+.calories-card .current-value {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.calories-card .goal-value {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+}
+
+.calories-card .progress-bar-container {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.calories-card .progress-bar {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 10px;
+  transition: width 0.5s ease-out;
+}
+
+.calories-card .progress-bar.over-limit {
+  background: #ef4444;
+}
+
+.stat-insight {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Macros Grid */
+.macros-grid {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.macro-card {
+  padding: 1rem 1.25rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.macro-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+}
+
+.macro-card .icon-wrapper {
+  margin: 0;
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+}
+
+.macro-card h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.macro-card .card-body {
+  text-align: right;
+  min-width: 120px;
+}
+
+.macro-value {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.progress-tiny {
+  height: 6px;
+  width: 100%;
+  background: var(--bg-color);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-tiny .fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.fill.protein {
+  background: #3b82f6;
+}
+
+.fill.carbs {
+  background: #f59e0b;
+}
+
+.fill.fats {
+  background: #10b981;
+}
+
+/* Summary Row */
+.summary-card {
+  padding: 1.5rem;
+}
+
+.flex-align-center {
+  display: flex;
+  align-items: center;
+}
+
+.gap-2 {
+  gap: 1rem;
+}
+
+.m-0 {
+  margin: 0;
+}
+
+.icon-lg {
+  font-size: 2.5rem;
+}
+
+.giant-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+/* Loading */
+.loading-state {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-secondary);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spinner 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.alert {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.alert-danger {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}

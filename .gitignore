@@ -1,0 +1,28 @@
+# Java
+target/
+*.class
+
+# Maven
+.mvn/
+!mvnw
+!mvnw.cmd
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env

@@ -1,0 +1,71 @@
+<div class="app-layout">
+  
+  <aside class="sidebar">
+    <div class="logo-section">
+      <div class="app-logo">🥗 <span>NutriTrack</span></div>
+    </div>
+    
+    <nav class="nav-links">
+      <button 
+        class="nav-btn" 
+        [class.active]="activeTab === 'dashboard'"
+        (click)="selectTab('dashboard')">
+        <span>📊</span> <span class="nav-text">Dashboard</span>
+      </button>
+      
+      <button 
+        class="nav-btn" 
+        [class.active]="activeTab === 'manual'"
+        (click)="selectTab('manual')">
+        <span>✍️</span> <span class="nav-text">Ajout Manuel</span>
+      </button>
+      
+      <button 
+        class="nav-btn" 
+        [class.active]="activeTab === 'photo'"
+        (click)="selectTab('photo')">
+        <span>📸</span> <span class="nav-text">Photo (OCR)</span>
+      </button>
+      
+      <button 
+        class="nav-btn" 
+        [class.active]="activeTab === 'list'"
+        (click)="selectTab('list')">
+        <span>🍽️</span> <span class="nav-text">Mes Repas</span>
+      </button>
+    </nav>
+
+    <footer class="app-footer">
+      <p>NutriTrack v1.0</p>
+    </footer>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-container">
+      @if (activeTab === 'dashboard') {
+        <div class="fade-in">
+          <app-dashboard [refreshTrigger]="refreshTrigger"></app-dashboard>
+        </div>
+      }
+
+      @if (activeTab === 'manual') {
+        <div class="fade-in">
+           <app-meal-form (mealAdded)="onMealAdded()"></app-meal-form>
+        </div>
+      }
+
+      @if (activeTab === 'photo') {
+        <div class="fade-in">
+          <app-photo-upload (mealAdded)="onMealAdded()"></app-photo-upload>
+        </div>
+      }
+
+      @if (activeTab === 'list') {
+        <div class="fade-in">
+          <app-meal-list [refreshTrigger]="refreshTrigger"></app-meal-list>
+        </div>
+      }
+    </div>
+  </main>
+
+</div>

@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import MealFormComponent from './meal-form';
+
+describe('MealForm', () => {
+  let component: MealFormComponent;
+  let fixture: ComponentFixture<MealFormComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [MealFormComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(MealFormComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

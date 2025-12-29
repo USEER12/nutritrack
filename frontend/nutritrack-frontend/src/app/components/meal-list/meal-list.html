@@ -1,0 +1,74 @@
+<div class="meal-list-container">
+
+  <div class="flex-between mb-3">
+    <div>
+      <h2 class="m-0">🍽️ Journal des Repas</h2>
+      <p class="text-muted m-0" *ngIf="meals.length > 0">{{ meals.length }} repas enregistrés aujourd'hui</p>
+    </div>
+    <div class="total-badge" *ngIf="meals.length > 0">
+      Total: <strong>{{ getTotalCalories() | number:'1.0-0' }}</strong> kcal
+    </div>
+  </div>
+
+  @if (loading) {
+  <div class="loading-state">
+    <div class="spinner"></div>
+  </div>
+  }
+
+  @if (error && !loading) {
+  <div class="alert alert-danger">{{ error }}</div>
+  }
+
+  @if (!loading && !error && meals.length === 0) {
+  <div class="empty-state fade-in">
+    <div class="empty-icon">🍽️</div>
+    <h3>Journal vide</h3>
+    <p class="text-muted">Commencez par ajouter votre premier repas !</p>
+  </div>
+  }
+
+  @if (!loading && !error && meals.length > 0) {
+  <div class="meals-grid fade-in">
+    @for (meal of meals; track meal.id) {
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-main-info">
+          <span class="emoji-xl">{{ mealTypeEmojis[meal.mealType] }}</span>
+          <div>
+            <h3 class="meal-title">{{ meal.name }}</h3>
+            <div class="meal-meta">
+              <span class="badge badge-sm">{{ mealTypeLabels[meal.mealType] }}</span>
+              <span class="time-text">{{ formatDate(meal.dateTime) }}</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-icon-danger" (click)="deleteMeal(meal.id)" title="Supprimer">
+          ❌
+        </button>
+      </div>
+
+      @if (meal.description) {
+      <p class="meal-desc">{{ meal.description }}</p>
+      }
+
+      <div class="meal-stats">
+        <div class="stat-bubble calorie-bubble">
+          🔥 {{ meal.calories | number:'1.0-0' }}
+        </div>
+        <div class="stat-bubble">🥩 {{ meal.proteins | number:'1.0-0' }}g</div>
+        <div class="stat-bubble">🍞 {{ meal.carbohydrates | number:'1.0-0' }}g</div>
+        <div class="stat-bubble">🥑 {{ meal.fats | number:'1.0-0' }}g</div>
+      </div>
+
+      <div class="meal-footer">
+        <div class="source-tag">
+          {{ getInputMethodLabel(meal.inputMethod) }}
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+
+</div>

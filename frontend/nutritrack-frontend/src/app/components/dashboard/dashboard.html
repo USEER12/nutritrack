@@ -1,0 +1,119 @@
+<div class="dashboard-container">
+
+  <div class="dashboard-header flex-between">
+    <div>
+      <h1 class="text-2xl font-bold">Tableau de Bord</h1>
+      <p class="text-muted">Aperçu de votre journée nutritionnelle</p>
+    </div>
+    <button class="btn btn-primary" (click)="refresh()" [disabled]="loading">
+      <span *ngIf="!loading">🔄 Actualiser</span>
+      <span *ngIf="loading">⏳ Chargement...</span>
+    </button>
+  </div>
+
+  @if (error && !loading) {
+  <div class="alert alert-danger mb-3">
+    ⚠️ {{ error }}
+  </div>
+  }
+
+  @if (!loading) {
+  <div class="stats-overview">
+
+    <!-- Calories (Main Highlight) -->
+    <div class="stat-card calories-card">
+      <div class="card-header">
+        <div class="icon-wrapper">🔥</div>
+        <h3>Calories</h3>
+      </div>
+      <div class="card-body">
+        <div class="value-group">
+          <span class="current-value">{{ stats.totalCalories }}</span>
+          <span class="goal-value">/ {{ calorieGoal }} kcal</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" [style.width.%]="getPercentage(stats.totalCalories, calorieGoal)"
+            [class.over-limit]="stats.totalCalories > calorieGoal"></div>
+        </div>
+        <p class="stat-insight" *ngIf="stats.totalCalories <= calorieGoal">
+          Encore {{ calorieGoal - stats.totalCalories }} kcal disponibles
+        </p>
+        <p class="stat-insight warning" *ngIf="stats.totalCalories > calorieGoal">
+          Objectif dépassé de {{ stats.totalCalories - calorieGoal }} kcal
+        </p>
+      </div>
+    </div>
+
+    <!-- Macros Grid -->
+    <div class="macros-grid">
+
+      <!-- Proteins -->
+      <div class="stat-card macro-card">
+        <div class="card-header">
+          <div class="icon-wrapper protein">🥩</div>
+          <h3>Protéines</h3>
+        </div>
+        <div class="card-body">
+          <div class="macro-value">{{ stats.totalProteins }}g <span class="text-muted">/ {{ proteinGoal }}g</span></div>
+          <div class="progress-tiny">
+            <div class="fill protein" [style.width.%]="getPercentage(stats.totalProteins, proteinGoal)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carbs -->
+      <div class="stat-card macro-card">
+        <div class="card-header">
+          <div class="icon-wrapper carbs">🍞</div>
+          <h3>Glucides</h3>
+        </div>
+        <div class="card-body">
+          <div class="macro-value">{{ stats.totalCarbs }}g <span class="text-muted">/ {{ carbGoal }}g</span></div>
+          <div class="progress-tiny">
+            <div class="fill carbs" [style.width.%]="getPercentage(stats.totalCarbs, carbGoal)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fats -->
+      <div class="stat-card macro-card">
+        <div class="card-header">
+          <div class="icon-wrapper fats">🥑</div>
+          <h3>Lipides</h3>
+        </div>
+        <div class="card-body">
+          <div class="macro-value">{{ stats.totalFats }}g <span class="text-muted">/ {{ fatGoal }}g</span></div>
+          <div class="progress-tiny">
+            <div class="fill fats" [style.width.%]="getPercentage(stats.totalFats, fatGoal)"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Summary Row -->
+  <div class="summary-row mt-3">
+    <div class="stat-card summary-card">
+      <div class="flex-between">
+        <div class="flex-align-center gap-2">
+          <span class="icon-lg">🍽️</span>
+          <div>
+            <h4 class="m-0">Repas enregistrés</h4>
+            <p class="text-muted m-0">Aujourd'hui</p>
+          </div>
+        </div>
+        <div class="giant-number">{{ stats.mealCount }}</div>
+      </div>
+    </div>
+  </div>
+
+  } @else {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Analyse de vos données...</p>
+  </div>
+  }
+
+</div>
